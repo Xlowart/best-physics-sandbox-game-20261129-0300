@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleyard — Build it. Break it. Beat the mission.</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">TUMBLEYARD</span>
+      <span class="tagline">Build it. Break it. Beat the mission.</span>
+    </div>
+    <nav id="mission-tabs" aria-label="Missions">
+      <button class="mission-tab" data-mission="tower" title="Mission 1 — Topple the tower">1 · Tower</button>
+      <button class="mission-tab" data-mission="bridge" title="Mission 2 — Bridge the gap">2 · Bridge</button>
+      <button class="mission-tab" data-mission="launch" title="Mission 3 — Launch the cargo">3 · Launch</button>
+      <button class="mission-tab" data-mission="free" title="Free play sandbox">Free Play</button>
+    </nav>
+    <div id="hud">
+      <span id="score-box" title="Total score">SCORE <b id="score">0</b></span>
+      <span id="stars-box" title="Stars earned" aria-label="Stars earned"></span>
+      <button id="sound-toggle" title="Sound on/off">SOUND: ON</button>
+    </div>
+  </header>
+
+  <div id="middle">
+    <aside id="toolbar" aria-label="Build toolbar">
+      <div class="tool-group">
+        <div class="tool-label">TOOLS</div>
+        <button class="tool-btn" data-tool="select" title="Select / move parts (V)">Select</button>
+        <button class="tool-btn" data-tool="delete" title="Delete a part (right-click also deletes)">Delete</button>
+        <button class="tool-btn" data-tool="bomb" title="Detonate TNT (click a TNT crate)">Detonate</button>
+      </div>
+      <div class="tool-group">
+        <div class="tool-label">PARTS — click, then click the yard</div>
+        <button class="part-btn" data-part="beamWood" title="Wood beam — light, grippy, snaps easily">Wood Beam</button>
+        <button class="part-btn" data-part="beamSteel" title="Steel beam — heavy, strong joints">Steel Beam</button>
+        <button class="part-btn" data-part="boxWood" title="Wood crate — light block">Wood Crate</button>
+        <button class="part-btn" data-part="boxSteel" title="Steel block — heavy anchor">Steel Block</button>
+        <button class="part-btn" data-part="ball" title="Rubber ball — bouncy">Rubber Ball</button>
+        <button class="part-btn" data-part="wheel" title="Wheel — rolls, great for vehicles">Wheel</button>
+        <button class="part-btn" data-part="weight" title="Iron weight — the hammer">Iron Weight</button>
+        <button class="part-btn" data-part="tnt" title="TNT crate — click Detonate to blow it up">TNT Crate</button>
+      </div>
+      <div class="tool-group">
+        <div class="tool-label">BUILD</div>
+        <button id="rotate-btn" title="Rotate the part you are placing (R)">Rotate 45° <span class="kbd">R</span></button>
+        <label class="check"><input type="checkbox" id="snap-toggle" checked> Snap to grid</label>
+        <label class="check"><input type="checkbox" id="vectors-toggle"> Show force arrows</label>
+      </div>
+      <div class="tool-group">
+        <div class="tool-label">RUN</div>
+        <button id="play-btn" class="big" title="Start / pause the physics (Space)">▶ PLAY</button>
+        <button id="reset-btn" title="Back to build mode, keep your parts">Reset test</button>
+        <button id="clear-btn" title="Remove all your parts">Clear parts</button>
+      </div>
+      <div class="tool-group" id="objective-box">
+        <div class="tool-label">OBJECTIVE</div>
+        <p id="objective-text">—</p>
+        <p id="progress-text">—</p>
+      </div>
+    </aside>
+
+    <main id="stage-wrap">
+      <canvas id="game" width="1280" height="720"></canvas>
+      <div id="banner" hidden>
+        <div id="banner-title">MISSION COMPLETE</div>
+        <div id="banner-stars"></div>
+        <div id="banner-detail"></div>
+        <button id="banner-next">Next mission →</button>
+        <button id="banner-replay">Replay</button>
+      </div>
+      <div id="toast" hidden></div>
+      <div id="help" hidden>
+        <b>How to play</b>
+        <ul>
+          <li>Pick a part on the left, click the yard to place it. Parts that overlap get welded with breakable joints.</li>
+          <li>Press <b>PLAY</b> (Space) to run the physics. Joints snap under too much stress — build smart.</li>
+          <li><b>R</b> rotates the part you place. Right-click deletes. <b>Space</b> play/pause.</li>
+          <li>Finish all 3 missions to earn stars. Free Play is pure chaos: TNT included.</li>
+        </ul>
+        <button id="help-close">Got it</button>
+      </div>
+      <button id="help-btn" title="How to play">?</button>
+    </main>
+  </div>
+
+  <footer id="bottombar">
+    <label>Gravity <input type="range" id="gravity-slider" min="30" max="200" value="100"> <span id="gravity-val">1.0×</span></label>
+    <label>Wind <input type="range" id="wind-slider" min="-100" max="100" value="0"> <span id="wind-val">0</span></label>
+    <span id="parts-count">Parts: 0</span>
+    <span id="status-line">Build mode — place parts, then press PLAY.</span>
+  </footer>
+</div>
+<script src="vendor/matter.min.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/parts.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/renderer.js"></script>
+<script src="src/missions.js"></script>
+<script src="src/builder.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
